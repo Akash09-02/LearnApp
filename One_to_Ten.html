@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Multiplication Tables with Voice</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f8cdda, #1fc8db);
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+      animation: fadeIn 1s ease-in;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 40px;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+      font-weight: 700;
+    }
+
+    .tables-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .table-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: popIn 0.5s ease;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .table-card:hover {
+      transform: translateY(-12px) scale(1.05) rotate(-1deg);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .table-card h2 {
+      color: #151414;
+      font-size: 26px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .table-card p {
+      margin: 6px 0;
+      font-size: 20px;
+      font-weight: bold;
+      color: #0f0e0e;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+      transform: scale(1);
+      transition: transform 0.3s ease;
+    }
+
+    .table-card:hover p {
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 30px;
+      }
+      .table-card p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Multiplication Tables: 1 to 10</h1>
+
+  <div class="tables-container" id="tablesContainer"></div>
+
+  <script>
+    const container = document.getElementById('tablesContainer');
+
+    function speakLines(lines) {
+      window.speechSynthesis.cancel(); // Stop any previous speech
+      let index = 0;
+
+      function speakNext() {
+        if (index >= lines.length) return;
+
+        const utterance = new SpeechSynthesisUtterance(lines[index]);
+        utterance.lang = 'en-IN';
+        utterance.rate = 0.75;
+
+        utterance.onend = () => {
+          index++;
+          setTimeout(speakNext, 300); // pause between lines
+        };
+
+        speechSynthesis.speak(utterance);
+      }
+
+      speakNext();
+    }
+
+    for (let n = 1; n <= 10; n++) {
+      const card = document.createElement('div');
+      card.className = 'table-card';
+
+      const title = document.createElement('h2');
+      title.textContent = `Table of ${n}`;
+      card.appendChild(title);
+
+      const linesToSpeak = [];
+
+      for (let i = 1; i <= 10; i++) {
+        const result = n * i;
+        const speakText = `${n} times ${i} is ${result}`;
+        const displayText = `${n} × ${i} = ${result}`;
+
+        linesToSpeak.push(speakText);
+
+        const line = document.createElement('p');
+        line.textContent = displayText;
+        card.appendChild(line);
+      }
+
+      card.addEventListener('mouseenter', () => speakLines(linesToSpeak));
+      card.addEventListener('click', () => speakLines(linesToSpeak));
+
+      container.appendChild(card);
+    }
+  </script>
+
+</body>
+</html>

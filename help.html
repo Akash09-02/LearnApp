@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Help - Manu's Learning App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', sans-serif; background-color: #f4f7fa; display: flex; flex-direction: column; min-height: 100vh; }
+
+    header {
+      background-color: #3f51b5;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav {
+      background-color: #283593;
+      padding: 10px 40px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #ffeb3b;
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    form {
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #3f51b5;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #303f9f;
+    }
+
+    .success-message, .error-message {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .success-message {
+      color: green;
+    }
+
+    .error-message {
+      color: red;
+    }
+
+    footer {
+      background-color: #1a237e;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 20px; }
+      nav { padding: 10px 20px; gap: 10px; }
+      main { padding: 20px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Manu's Learning App</h1>
+    <div>Welcome, User</div>
+  </header>
+
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="files.html">Files</a>
+    <a href="profile.html">Profile</a>
+    <a href="settings.html">Settings</a>
+    <a href="help.html">Help</a>
+  </nav>
+
+  <main>
+    <h2>Need Help? Contact Us</h2>
+    <form id="helpForm">
+      <label for="user_name">Your Name</label>
+      <input type="text" id="user_name" name="user_name" required>
+
+      <label for="user_email">Your Email</label>
+      <input type="email" id="user_email" name="user_email" required>
+
+      <label for="message">Your Message</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <button type="submit">Send Message</button>
+      <div class="success-message" id="successMsg" style="display:none;">Message sent successfully!</div>
+      <div class="error-message" id="errorMsg" style="display:none;">Something went wrong. Please try again.</div>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Manu's Learning App. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // EmailJS init
+    emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS public key
+
+    const form = document.getElementById("helpForm");
+    const successMsg = document.getElementById("successMsg");
+    const errorMsg = document.getElementById("errorMsg");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      emailjs.sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", this)
+        .then(function(response) {
+          successMsg.style.display = "block";
+          errorMsg.style.display = "none";
+          form.reset();
+        }, function(error) {
+          console.error("EmailJS error:", error);
+          successMsg.style.display = "none";
+          errorMsg.style.display = "block";
+        });
+    });
+  </script>
+</body>
+</html>

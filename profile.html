@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile - Manu's Learning App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f7fa;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #3f51b5;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav {
+      background-color: #283593;
+      padding: 10px 40px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #ffeb3b;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .form-container {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .form-container h2 {
+      margin-top: 0;
+      margin-bottom: 25px;
+      font-size: 24px;
+      text-align: center;
+      color: #3f51b5;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    input, textarea {
+      padding: 12px 14px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px;
+      background-color: #3f51b5;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #303f9f;
+    }
+
+    footer {
+      background-color: #1a237e;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 20px; }
+      nav { padding: 10px 20px; gap: 10px; }
+      .form-container {
+        padding: 30px 20px;
+        border-radius: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Manu's Learning App</h1>
+    <div>Welcome, User</div>
+  </header>
+
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="files.html">Files</a>
+    <a href="profile.html">Profile</a>
+    <a href="settings.html">Settings</a>
+    <a href="help.html">Help</a>
+  </nav>
+
+  <main>
+    <div class="form-container">
+      <h2>Your Profile</h2>
+      <form id="profileForm">
+        <div>
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div>
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" />
+        </div>
+        <div>
+          <label for="bio">About You</label>
+          <textarea id="bio" name="bio" rows="4"></textarea>
+        </div>
+        <button type="submit">Save Profile</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Manu's Learning App. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('profileForm');
+
+    // Load data from localStorage
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = JSON.parse(localStorage.getItem('userProfile')) || {};
+      if (saved.name) form.name.value = saved.name;
+      if (saved.email) form.email.value = saved.email;
+      if (saved.age) form.age.value = saved.age;
+      if (saved.bio) form.bio.value = saved.bio;
+    });
+
+    // Save to localStorage
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        age: form.age.value,
+        bio: form.bio.value.trim()
+      };
+      localStorage.setItem('userProfile', JSON.stringify(data));
+      alert('Profile saved successfully!');
+    });
+  </script>
+</body>
+</html>

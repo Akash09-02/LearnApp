@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Numbers - Learn 1 to 100</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #e0f7fa, #fce4ec);
+      padding: 20px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h1 {
+      color: #2e3d4e;
+      margin-bottom: 30px;
+      font-size: 42px;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Grid layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      justify-items: center;
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* Card */
+    .card {
+      width: 100%;
+      max-width: 240px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      padding: 20px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: popIn 0.5s ease-out forwards;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05) rotate(-1deg);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Number */
+    .letter {
+      font-size: 60px;
+      color: #ff6f61;
+      font-weight: bold;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+      animation: bounce 2s infinite;
+    }
+
+    /* Word */
+    .word {
+      font-size: 22px;
+      color: #34495e;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+      .letter {
+        font-size: 48px;
+      }
+
+      .word {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .letter {
+        font-size: 36px;
+      }
+
+      .word {
+        font-size: 16px;
+      }
+
+      .card {
+        padding: 15px;
+        max-width: 100%;
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>English Numbers - Learn 1 to 100</h1>
+  <div class="grid" id="numberGrid"></div>
+
+  <script>
+    const englishNumbers = [
+      { number: "1", word: "One" },
+      { number: "2", word: "Two" },
+      { number: "3", word: "Three" },
+      { number: "4", word: "Four" },
+      { number: "5", word: "Five" },
+      { number: "6", word: "Six" },
+      { number: "7", word: "Seven" },
+      { number: "8", word: "Eight" },
+      { number: "9", word: "Nine" },
+      { number: "10", word: "Ten" }
+    ];
+
+    const numberWords = [
+      "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen",
+      "Twenty", "Twenty-one", "Twenty-two", "Twenty-three", "Twenty-four", "Twenty-five", "Twenty-six", "Twenty-seven", "Twenty-eight", "Twenty-nine",
+      "Thirty", "Thirty-one", "Thirty-two", "Thirty-three", "Thirty-four", "Thirty-five", "Thirty-six", "Thirty-seven", "Thirty-eight", "Thirty-nine",
+      "Forty", "Forty-one", "Forty-two", "Forty-three", "Forty-four", "Forty-five", "Forty-six", "Forty-seven", "Forty-eight", "Forty-nine",
+      "Fifty", "Fifty-one", "Fifty-two", "Fifty-three", "Fifty-four", "Fifty-five", "Fifty-six", "Fifty-seven", "Fifty-eight", "Fifty-nine",
+      "Sixty", "Sixty-one", "Sixty-two", "Sixty-three", "Sixty-four", "Sixty-five", "Sixty-six", "Sixty-seven", "Sixty-eight", "Sixty-nine",
+      "Seventy", "Seventy-one", "Seventy-two", "Seventy-three", "Seventy-four", "Seventy-five", "Seventy-six", "Seventy-seven", "Seventy-eight", "Seventy-nine",
+      "Eighty", "Eighty-one", "Eighty-two", "Eighty-three", "Eighty-four", "Eighty-five", "Eighty-six", "Eighty-seven", "Eighty-eight", "Eighty-nine",
+      "Ninety", "Ninety-one", "Ninety-two", "Ninety-three", "Ninety-four", "Ninety-five", "Ninety-six", "Ninety-seven", "Ninety-eight", "Ninety-nine",
+      "One hundred"
+    ];
+
+    for (let i = 11; i <= 100; i++) {
+      englishNumbers.push({
+        number: i.toString(),
+        word: numberWords[i - 11]
+      });
+    }
+
+    function speak(text) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-IN";
+      utterance.rate = 0.7;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    const grid = document.getElementById("numberGrid");
+
+    englishNumbers.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="letter">${item.number}</div>
+        <div class="word">${item.word}</div>
+      `;
+      card.addEventListener("click", () => speak(item.word));
+      card.addEventListener("mouseenter", () => speak(item.word));
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+
+</html>
